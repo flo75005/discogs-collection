@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "discogs-collection"
+dynamic = ["version"]
+description = "Do I own this record? Typo-tolerant search of your Discogs collection, no dependencies."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "flo75005" }]
+keywords = ["discogs", "vinyl", "records", "music", "collection", "wantlist", "cli"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Sound/Audio",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/flo75005/discogs-collection"
+Issues = "https://github.com/flo75005/discogs-collection/issues"
+Changelog = "https://github.com/flo75005/discogs-collection/blob/main/CHANGELOG.md"
+
+[project.scripts]
+discogs-collection = "discogs_collection:_main"
+
+[tool.setuptools]
+py-modules = ["discogs_collection"]
+
+[tool.setuptools.dynamic]
+version = { attr = "discogs_collection.__version__" }
