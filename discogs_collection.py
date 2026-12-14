@@ -115,6 +115,8 @@ def _request(method, path, params=None, body=None, timeout=15):
                 404: " (not found)",
                 429: " (rate limit, try again in a minute)",
             }
+            if e.code == 404 and path.startswith("/users/"):
+                hints[404] = " (user or entry not found, check DISCOGS_USERNAME)"
             raise DiscogsError(f"Discogs returned HTTP {e.code}{hints.get(e.code, '')}") from e
         except (OSError, ValueError) as e:  # network failure or unreadable response
             raise DiscogsError(f"could not reach Discogs: {e}") from e

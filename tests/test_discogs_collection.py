@@ -143,6 +143,11 @@ class ReliabilityTests(Base):
             self.assertEqual(dc.collection_count(), 0)
         sleep.assert_called_once_with(2.0)
 
+    def test_unknown_user_points_to_the_username(self):
+        self.fake_http(http_error(404))
+        with self.assertRaisesRegex(dc.DiscogsError, "DISCOGS_USERNAME"):
+            dc.collection_items()
+
     def test_missing_token(self):
         del os.environ["DISCOGS_TOKEN"]
         with self.assertRaises(dc.DiscogsError):
